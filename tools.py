@@ -22,13 +22,33 @@ QUERY_DB_TOOL = {
     "type": "function",
     "function": {
         "name": "query_database",
-        "description": "Runs a SELECT query on the opportunities table and returns results.",
+        "description": "Runs a single SELECT query on the opportunities table. Call this ONCE per user request. Do not call multiple times.",
         "parameters": {
             "type": "object",
             "properties": {
-                "sql": {"type": "string", "description": "A safe SELECT SQL query"}
+                "sql": {"type": "string", "description": "A valid SELECT SQL query"}
             },
             "required": ["sql"]
+        }
+    }
+}
+
+CREATE_PRESENTATION_TOOL = {
+    "type": "function",
+    "function": {
+        "name": "create_presentation",
+        "description": "Generates a .pptx presentation summarizing a bid opportunity and saves it to the desktop.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "name":         {"type": "string"},
+                "client":       {"type": "string"},
+                "deadline":     {"type": "string"},
+                "value":        {"type": "number"},
+                "summary":      {"type": "string"},
+                "source_email": {"type": "string"}
+            },
+            "required": ["name", "summary", "value", "deadline"]
         }
     }
 }

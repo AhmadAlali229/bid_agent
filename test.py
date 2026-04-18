@@ -12,7 +12,9 @@ Please respond to this email with your proposal.
 """
 
 print("=== Test 1: Save opportunity ===")
-run_agent(f"Process this bid email and save the opportunity to the database:\n{fake_email}")
+#run_agent(f"Process this bid email and save the opportunity to the database:\n{fake_email}")
 
 print("\n=== Test 2: Query the DB ===")
-run_agent("Show me all opportunities in the database with their client and value.")
+#run_agent("Show me all opportunities in the database with their client and value.")
+print("\n=== Test 3: Create presentation ===")
+run_agent(f"Process this bid email, save it to the database, and create a presentation:\n{fake_email}")
